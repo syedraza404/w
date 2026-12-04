@@ -6,7 +6,12 @@
   <meta name="description" content="Syed Raza is a sociologist at Kenyon College whose research examines religion, moral judgment, and economic life.">
   <title>Syed Raza · Sociologist</title>
   <link rel="stylesheet" href="site.css">
+
   <style>
+    .hero-details .intro {
+      margin-block: 1rem 0;
+    }
+
     @media (width > 720px) {
       .hero {
         row-gap: 0;
@@ -32,11 +37,12 @@
         row-gap: 1.25rem;
       }
 
-      .hero-details .lede {
+      .hero-details .intro:first-child {
         margin-block-start: 0;
       }
     }
   </style>
+
   <script>
     // Preserve links to the original one-page site's sections.
     const sectionPages = {
@@ -48,20 +54,22 @@
     if (sectionPage) window.location.replace(sectionPage);
   </script>
 </head>
+
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="wordmark" href="./">Syed Raza</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="./" aria-current="page">About</a>
-      <a href="cv.html">CV</a>
-      <a href="research.html">Research</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./">Syed Raza</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./" aria-current="page">About</a>
+        <a href="cv.html">CV</a>
+        <a href="research.html">Research</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
 
   <main class="wrap" id="main">
     <section class="hero" id="about" aria-labelledby="name">
@@ -71,19 +79,38 @@
       </div>
 
       <figure class="portrait">
-        <!-- Portrait from the Kenyon College faculty directory. -->
         <img src="portrait.jpg" alt="Portrait of Syed Raza outdoors" width="424" height="500">
         <figcaption>Portrait via Kenyon College</figcaption>
       </figure>
 
       <div class="hero-details">
-        <p class="lede">I study how religion and moral judgment shape economic life.</p>
         <p class="intro">
-          My research follows questions about faith and finance into everyday decisions about
-          investing and borrowing. In Chicago, I examine how Muslims weigh religious guidance,
-          financial expertise, and obligations to their communities when deciding which practices
-          they can participate in.
+          I am a sociologist interested in how people decide whose judgment to trust when the rules
+          are contested. I earned my PhD in sociology at the University of Texas at Austin and my
+          MPH in sociomedical sciences at Columbia University. Before my doctoral training, I
+          worked in public health research on disability and access in New York City.
         </p>
+
+        <p class="intro">
+          My research examines how religious commitments shape economic life. In my dissertation,
+          <em>Divine Dollars</em>, I draw on ethnographic fieldwork in Chicago to study how Muslims
+          navigate decisions about borrowing and investing, whose judgments they rely on, and what
+          they expect Islamic finance to do for their communities. Those debates concern both what
+          individuals can do with their money and how financial institutions might support
+          collective goals such as mutual aid. In a newer project, I study what happens when people
+          bring religious questions to AI tools and how they respond when the answers conflict with
+          other sources of guidance.
+        </p>
+
+        <p class="intro">
+          My teaching at Kenyon spans social theory, inequality, religion, morality, race and
+          ethnicity, global sociology, and science and technology. Across my courses, I ask
+          students to connect everyday experiences to the institutions and histories that shape
+          them. Through discussion and writing, students learn to turn those observations into
+          sociological questions, build arguments from evidence, and revise their explanations
+          when new findings challenge them.
+        </p>
+
         <div class="actions">
           <a class="button" href="research.html">Explore my research</a>
           <a href="https://www.kenyon.edu/directory/syed-raza/">Kenyon faculty profile</a>
