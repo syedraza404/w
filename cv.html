@@ -5,31 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV · Syed Raza</title>
   <link rel="stylesheet" href="site.css">
+
+  <style>
+    .cv-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      padding-block: clamp(2rem, 5vw, 4rem);
+    }
+
+    .cv-layout .page-intro {
+      padding-block: 0;
+    }
+
+    .cv-layout .button {
+      margin-top: 1.25rem;
+    }
+
+    .cv-preview {
+      display: block;
+      width: 100%;
+      height: clamp(28rem, 78vh, 52rem);
+      border: 1px solid var(--rule);
+      border-radius: 0.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .cv-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="wordmark" href="./">Syed Raza</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="./">About</a>
-      <a href="cv.html" aria-current="page">CV</a>
-      <a href="research.html">Research</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./">Syed Raza</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./">About</a>
+        <a href="cv.html" aria-current="page">CV</a>
+        <a href="research.html">Research</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <main class="wrap" id="main">
+  <main class="wrap cv-layout" id="main">
     <header class="page-intro">
       <h1>Curriculum Vitae</h1>
       <p>Syed Raza · Visiting Assistant Professor of Sociology, Kenyon College</p>
-    </header>
-    <div class="contact-links">
       <a class="button" href="syed-raza-cv.pdf">View CV (PDF)</a>
-    </div>
+    </header>
+
+    <iframe
+      class="cv-preview"
+      src="syed-raza-cv.pdf"
+      title="Preview of Syed Raza’s curriculum vitae">
+    </iframe>
   </main>
 
   <footer class="site-footer">
