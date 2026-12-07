@@ -15,13 +15,8 @@
       padding-block: clamp(2rem, 5vw, 4rem);
     }
 
-    .cv-layout .page-intro {
-      padding-block: 0;
-    }
-
-    .cv-layout .button {
-      margin-top: 1.25rem;
-    }
+    .cv-layout .page-intro { padding-block: 0; }
+    .cv-layout .button { margin-top: 1.25rem; }
 
     .cv-preview {
       display: block;
@@ -31,9 +26,20 @@
       border-radius: 0.25rem;
     }
 
-    @media (max-width: 720px) {
-      .cv-layout {
-        grid-template-columns: minmax(0, 1fr);
+    .cv-mobile-preview { display: none; }
+
+    @media (max-width: 720px), (hover: none) and (pointer: coarse) {
+      .cv-layout { grid-template-columns: minmax(0, 1fr); }
+      .cv-preview { display: none; }
+      .cv-mobile-preview { display: block; }
+
+      .cv-mobile-preview canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--rule);
+        background: white;
       }
     }
   </style>
@@ -58,14 +64,16 @@
     <header class="page-intro">
       <h1>Curriculum Vitae</h1>
       <p>Syed Raza · Visiting Assistant Professor of Sociology, Kenyon College</p>
-      <a class="button" href="syed-raza-cv.pdf">View CV (PDF)</a>
+      <a class="button" id="cv-pdf-link" href="syed-raza-cv.pdf">View CV (PDF)</a>
     </header>
 
-    <iframe
-      class="cv-preview"
-      src="syed-raza-cv.pdf"
-      title="Preview of Syed Raza’s curriculum vitae">
-    </iframe>
+    <iframe class="cv-preview" src="syed-raza-cv.pdf" loading="lazy"
+      title="Preview of Syed Raza’s curriculum vitae"></iframe>
+
+    <section class="cv-mobile-preview" aria-label="CV preview">
+      <p id="cv-preview-status" role="status"></p>
+      <div id="cv-pages"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -74,5 +82,56 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
+
+  <script type="module">
+    const mobile = window.matchMedia(
+      "(max-width: 720px), (hover: none) and (pointer: coarse)"
+    );
+    let previewStarted = false;
+
+    async function showMobilePreview() {
+      if (!mobile.matches || previewStarted) return;
+      previewStarted = true;
+
+      const status = document.getElementById("cv-preview-status");
+      const pages = document.getElementById("cv-pages");
+      const pdfUrl = document.getElementById("cv-pdf-link").href;
+      const cdn = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.3.289/";
+      status.textContent = "Loading CV preview…";
+
+      try {
+        const pdfjs = await import(cdn + "legacy/build/pdf.min.mjs");
+        pdfjs.GlobalWorkerOptions.workerSrc = cdn + "legacy/build/pdf.worker.min.mjs";
+
+        const pdf = await pdfjs.getDocument({
+          url: pdfUrl,
+          standardFontDataUrl: cdn + "standard_fonts/",
+          wasmUrl: cdn + "wasm/"
+        }).promise;
+        const renderWidth = Math.min(1200, Math.max(720, pages.clientWidth * 2));
+
+        for (let number = 1; number <= pdf.numPages; number++) {
+          const page = await pdf.getPage(number);
+          const original = page.getViewport({ scale: 1 });
+          const viewport = page.getViewport({ scale: renderWidth / original.width });
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          canvas.setAttribute("role", "img");
+          canvas.setAttribute("aria-label", `CV preview, page ${number} of ${pdf.numPages}`);
+
+          await page.render({ canvas, viewport }).promise;
+          pages.append(canvas);
+        }
+
+        status.textContent = "";
+      } catch {
+        status.textContent = "The preview couldn’t load. Use View CV (PDF) above.";
+      }
+    }
+
+    mobile.addEventListener("change", showMobilePreview);
+    showMobilePreview();
+  </script>
 </body>
 </html>
