@@ -6,12 +6,68 @@
   <meta name="description" content="Contact Syed Raza, Visiting Assistant Professor of Sociology at Kenyon College.">
   <title>Contact · Syed Raza</title>
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     .contact-links {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 0.9rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .contact-icon {
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 1.15rem;
+      display: block;
+    }
+
+    .office-section {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid currentColor;
+      border-top-color: rgba(128, 128, 128, 0.28);
+    }
+
+    .office-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+      gap: 1.25rem 2rem;
+      align-items: start;
+    }
+
+    .office-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .office-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .office-map {
+      width: 100%;
+      height: 18rem;
+      margin-top: 1.25rem;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(128, 128, 128, 0.28);
+    }
+
+    @media (max-width: 720px) {
+      .office-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
     }
   </style>
 </head>
@@ -34,16 +90,86 @@
     <header class="page-intro">
       <h1 id="page-title">Contact</h1>
     </header>
+
     <div class="contact-links">
-      <a href="mailto:raza1@kenyon.edu">raza1@kenyon.edu</a>
-      <a href="https://www.kenyon.edu/directory/syed-raza/" target="_blank" rel="noopener noreferrer">Kenyon faculty profile</a>
-      <a href="https://calendar.app.google/TzMsUPJ9CLvc5eR27" target="_blank" rel="noopener noreferrer">Schedule office hours</a>
-      <a href="https://orcid.org/0009-0004-5322-5788" target="_blank" rel="noopener noreferrer">ORCID</a>
-      <a href="https://scholar.google.com/citations?user=A8s5jXwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-      <a href="https://www.researchgate.net/profile/Syed-Raza-221" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-      <a href="https://www.linkedin.com/in/syed-raza-25736410b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://github.com/syedraza404" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="contact-link" href="mailto:raza1@kenyon.edu">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.6 7.5v9.9h14.8V7.5L12 12.4zm7.2-5.4H4.8L12 10.6 19.2 7z"/>
+        </svg>
+        <span>raza1@kenyon.edu</span>
+      </a>
+
+      <a class="contact-link" href="https://www.kenyon.edu/directory/syed-raza/" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3 1 8.5l11 5.5 9-4.5V17h2V8.5L12 3zm-6.5 9.2v4.3c0 1.9 2.9 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-4.3L12 15.5l-6.5-3.3z"/>
+        </svg>
+        <span>Kenyon faculty profile</span>
+      </a>
+
+      <a class="contact-link" href="https://calendar.app.google/TzMsUPJ9CLvc5eR27" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm13 8H4v9h16v-9zM7 12h4v4H7v-4z"/>
+        </svg>
+        <span>Schedule office hours</span>
+      </a>
+
+      <a class="contact-link" href="https://orcid.org/0009-0004-5322-5788" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path fill="#fff" d="M8.1 7.3a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7zm-.7 3.1h1.4v6.7H7.4v-6.7zm3.4 0h3.8c2.2 0 3.5 1.4 3.5 3.35 0 2-1.3 3.35-3.5 3.35h-3.8v-6.7zm1.4 1.3v4.1h2.3c1.4 0 2.2-.8 2.2-2.05 0-1.25-.8-2.05-2.2-2.05h-2.3z"/>
+        </svg>
+        <span>ORCID</span>
+      </a>
+
+      <a class="contact-link" href="https://scholar.google.com/citations?user=A8s5jXwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2 1 10.5h3.4L12 4.7l7.6 5.8H23L12 2zm0 5.6-6.2 4.8v1.9c0 3.6 2.8 6.4 6.2 7.7 3.4-1.3 6.2-4.1 6.2-7.7v-1.9L12 7.6zm0 3.3 2.5 2.5-2.5 2.5-2.5-2.5 2.5-2.5z"/>
+        </svg>
+        <span>Google Scholar</span>
+      </a>
+
+      <a class="contact-link" href="https://www.researchgate.net/profile/Syed-Raza-221" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3"/>
+          <path fill="#fff" d="M6.8 7.5h4.2c1.8 0 2.9.9 2.9 2.3 0 1.1-.6 1.8-1.6 2.1l2 4.6h-2l-1.7-4.2H8.6v4.2H6.8V7.5zm1.8 1.5v2.4h2.2c.8 0 1.3-.4 1.3-1.2s-.5-1.2-1.3-1.2H8.6zm8.3-.2h1.3v1.3h-1.3V8.8zm0 2.2h1.3v5.5h-1.3V11z"/>
+        </svg>
+        <span>ResearchGate</span>
+      </a>
+
+      <a class="contact-link" href="https://www.linkedin.com/in/syed-raza-25736410b" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3"/>
+          <path fill="#fff" d="M6.5 9.8h2.3V17H6.5V9.8zM7.65 6.2a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7zM10.4 9.8h2.2v1h.03c.3-.58 1.05-1.2 2.17-1.2 2.32 0 2.75 1.52 2.75 3.5V17h-2.3v-3.55c0-.85-.02-1.94-1.18-1.94-1.18 0-1.36.92-1.36 1.88V17h-2.27V9.8z"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+
+      <a class="contact-link" href="https://github.com/syedraza404" target="_blank" rel="noopener noreferrer">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
     </div>
+
+    <section class="office-section" id="office" aria-labelledby="office-title">
+      <div class="office-grid">
+        <h2 id="office-title">Office</h2>
+        <div class="office-details">
+          <div class="office-line">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+            <div>
+              Department of Sociology, Oden Hall 423<br>
+              Kenyon College, 107 College Dr, Gambier, OH 43022, USA
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="office-map" id="office-map" aria-label="Map of Oden Hall at Kenyon College"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -52,5 +178,17 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map("office-map", { scrollWheelZoom: false }).setView([40.3765, -82.3965], 16);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "© OpenStreetMap contributors"
+    }).addTo(map);
+    L.marker([40.3765, -82.3965])
+      .addTo(map)
+      .bindPopup("<strong>Oden Hall 423</strong><br>Department of Sociology, Kenyon College")
+      .openPopup();
+  </script>
 </body>
 </html>
