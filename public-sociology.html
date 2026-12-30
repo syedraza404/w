@@ -7,6 +7,115 @@
   <title>Public Sociology · Syed Raza</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="stylesheet" href="site.css">
+
+  <style>
+    /* Compact project directory; scoped to this page. */
+    .directory-intro {
+      padding-block: clamp(1.6rem, 4vw, 3rem) 1.2rem;
+    }
+    .directory-intro h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      letter-spacing: -.045em;
+    }
+    .directory-about {
+      margin-top: .55rem;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+    .directory-about summary {
+      cursor: pointer;
+      width: fit-content;
+      padding: .3rem 0;
+      color: var(--accent);
+      font-weight: 550;
+    }
+    .directory-about p { margin-top: .35rem; }
+    .project-directory {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: .75rem;
+      padding-block: 0 2.5rem;
+    }
+    .directory-card {
+      position: relative;
+      min-width: 0;
+      border: 1px solid var(--rule);
+      border-radius: .35rem;
+    }
+    .directory-card summary {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      min-height: 4.2rem;
+      padding: .65rem 5.2rem .65rem .85rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .directory-card summary::-webkit-details-marker { display: none; }
+    .directory-card summary::before {
+      content: "";
+      width: .42rem;
+      height: .42rem;
+      flex: 0 0 .42rem;
+      border-right: 1.6px solid var(--accent);
+      border-bottom: 1.6px solid var(--accent);
+      transform: rotate(-45deg);
+      margin-right: .12rem;
+    }
+    .directory-card details[open] summary::before { transform: rotate(45deg); }
+    .directory-card details[open] summary { border-bottom: 1px solid var(--rule); }
+    .directory-card h2 {
+      font-size: clamp(1.12rem, 2vw, 1.45rem);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .directory-card summary:hover h2 { color: var(--accent); }
+    .directory-card summary:focus-visible, .directory-about summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .directory-visit {
+      position: absolute;
+      top: .65rem;
+      right: .65rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .2rem;
+      min-height: 44px;
+      padding: .2rem .55rem;
+      color: var(--accent);
+      font-size: .83rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--rule);
+      border-radius: .25rem;
+    }
+    .directory-visit:hover { background: var(--tint); }
+    .directory-copy {
+      padding: .85rem 1rem 1rem;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+    .directory-copy .project-title {
+      color: var(--ink);
+      margin-bottom: .4rem;
+    }
+    .directory-copy p + p { margin-top: .45rem; }
+    .directory-copy .project-launch { font-size: .86rem; }
+    @media (max-width: 720px) {
+      .directory-intro { padding-block: 1rem .65rem; }
+      .directory-intro h1 { font-size: clamp(1.85rem, 7.6vw, 2.5rem); }
+      .directory-about { margin-top: .2rem; }
+      .project-directory { grid-template-columns: minmax(0, 1fr); gap: .35rem; padding-bottom: 1.6rem; }
+      .directory-card summary { min-height: 3.05rem; padding: .45rem 4.8rem .45rem .65rem; gap: .5rem; }
+      .directory-card h2 { font-size: 1.06rem; }
+      .directory-visit { top: .15rem; right: .35rem; min-height: 44px; padding: .1rem .45rem; border-color: transparent; }
+      .directory-copy { padding: .75rem; font-size: .92rem; }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,59 +134,97 @@
   </header>
 
   <main class="wrap" id="main">
-    <header class="page-intro">
+    <header class="page-intro directory-intro">
       <h1 id="page-title">Public Sociology</h1>
-      <p>I develop open-access interactive resources that make sociological questions, historical evidence, and intellectual traditions accessible to students, educators, and the wider public. These projects invite readers to explore how knowledge, religious communities, sociological ideas, and forms of authority take shape through social relationships and institutions.</p>
+      <details class="directory-about">
+        <summary>About Public Sociology</summary>
+        <p>I develop open-access interactive resources that make sociological questions, historical evidence, and intellectual traditions accessible to students, educators, and the wider public. These projects invite readers to explore how knowledge, religious communities, sociological ideas, and forms of authority take shape through social relationships and institutions.</p>
+      </details>
     </header>
 
-    <section class="research-projects public-projects" aria-label="Open-access digital projects">
-      <article class="project" id="sociological-theory">
-        <h2>Sociological Theory</h2>
-        <p class="project-title"><em>An Interactive Laboratory of Social Thought</em></p>
-        <p>An interactive resource for exploring the historical development and global diversity of sociological thought. The laboratory situates theories within the historical, political, economic, and cultural conditions of their emergence, alongside the biographical experiences and intellectual encounters of their authors. It offers searchable thinker profiles, interconnected historical and thematic pathways, side-by-side theoretical comparisons, a concept index, guided readings, and hypothetical case studies. Drawing on classical, contemporary, and Global South intellectual traditions, the resource examines how sociological ideas emerge, evolve, circulate, and illuminate the complexities of contemporary social life.</p>
-        <p class="project-launch"><a href="https://st.syedraza.com/" target="_blank" rel="noopener noreferrer">Explore Sociological Theory ↗</a><span>st.syedraza.com</span></p>
+    <section class="project-directory" aria-label="Open-access digital projects">
+      <article class="directory-card" id="sociological-theory">
+        <details name="public-sociology-projects">
+          <summary><h2>Sociological Theory</h2></summary>
+          <div class="directory-copy">
+            <p class="project-title"><em>An Interactive Laboratory of Social Thought</em></p>
+            <p>An interactive resource for exploring the historical development and global diversity of sociological thought. The laboratory situates theories within the historical, political, economic, and cultural conditions of their emergence, alongside the biographical experiences and intellectual encounters of their authors. It offers searchable thinker profiles, interconnected historical and thematic pathways, side-by-side theoretical comparisons, a concept index, guided readings, and hypothetical case studies. Drawing on classical, contemporary, and Global South intellectual traditions, the resource examines how sociological ideas emerge, evolve, circulate, and illuminate the complexities of contemporary social life.</p>
+            <p class="project-launch"><a href="https://st.syedraza.com/" target="_blank" rel="noopener noreferrer">st.syedraza.com ↗</a></p>
+          </div>
+        </details>
+        <a class="directory-visit" href="https://st.syedraza.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sociological Theory (opens in a new tab)">Visit <span aria-hidden="true">↗</span></a>
       </article>
 
-      <article class="project" id="networks-of-knowledge">
-        <h2>Networks of Knowledge</h2>
-        <p class="project-title"><em>An Interactive Atlas of Intellectual Lineages</em></p>
-        <p>An interactive workspace for exploring intellectual history from antiquity through 1920 as a relational, geographic, and temporal system. The atlas maps thinkers, texts, institutions, and concepts, allowing readers to investigate how intellectual canons are assembled and contested. Ego-networks, spatial maps, lifespan overlaps, cross-era flow diagrams, and brokerage metrics make it possible to trace connections across traditions. A downloadable Excel workbook lets users audit omissions, recode relationships, and see how the network changes without writing code.</p>
-        <p class="project-launch"><a href="https://atlas.syedraza.com/" target="_blank" rel="noopener noreferrer">Explore Networks of Knowledge ↗</a><span>atlas.syedraza.com</span></p>
+      <article class="directory-card" id="networks-of-knowledge">
+        <details name="public-sociology-projects">
+          <summary><h2>Networks of Knowledge</h2></summary>
+          <div class="directory-copy">
+            <p class="project-title"><em>An Interactive Atlas of Intellectual Lineages</em></p>
+            <p>An interactive workspace for exploring intellectual history from antiquity through 1920 as a relational, geographic, and temporal system. The atlas maps thinkers, texts, institutions, and concepts, allowing readers to investigate how intellectual canons are assembled and contested. Ego-networks, spatial maps, lifespan overlaps, cross-era flow diagrams, and brokerage metrics make it possible to trace connections across traditions. A downloadable Excel workbook lets users audit omissions, recode relationships, and see how the network changes without writing code.</p>
+            <p class="project-launch"><a href="https://atlas.syedraza.com/" target="_blank" rel="noopener noreferrer">atlas.syedraza.com ↗</a></p>
+          </div>
+        </details>
+        <a class="directory-visit" href="https://atlas.syedraza.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Networks of Knowledge (opens in a new tab)">Visit <span aria-hidden="true">↗</span></a>
       </article>
 
-      <article class="project" id="constellations-of-islam">
-        <h2>The Constellations of Islam</h2>
-        <p class="project-title"><em>An Interactive Sociological Atlas</em></p>
-        <p>An exploration of the historical formation and diversity of Islam through questions of classification, interpretation, and authority. Interactive maps, decision trees, timelines, and comparative diagrams trace the social worlds of early Islam, the formation of Sunni and Shi‘i traditions, theological schools, and Sufi orders. Readers can examine contested definitions of Muslim identity, assess historical sources, and consider how different interpretive frameworks shape our understanding of Islam.</p>
-        <p class="project-launch"><a href="https://islam.syedraza.com/" target="_blank" rel="noopener noreferrer">Explore The Constellations of Islam ↗</a><span>islam.syedraza.com</span></p>
+      <article class="directory-card" id="constellations-of-islam">
+        <details name="public-sociology-projects">
+          <summary><h2>The Constellations of Islam</h2></summary>
+          <div class="directory-copy">
+            <p class="project-title"><em>An Interactive Sociological Atlas</em></p>
+            <p>An exploration of the historical formation and diversity of Islam through questions of classification, interpretation, and authority. Interactive maps, decision trees, timelines, and comparative diagrams trace the social worlds of early Islam, the formation of Sunni and Shi‘i traditions, theological schools, and Sufi orders. Readers can examine contested definitions of Muslim identity, assess historical sources, and consider how different interpretive frameworks shape our understanding of Islam.</p>
+            <p class="project-launch"><a href="https://islam.syedraza.com/" target="_blank" rel="noopener noreferrer">islam.syedraza.com ↗</a></p>
+          </div>
+        </details>
+        <a class="directory-visit" href="https://islam.syedraza.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit The Constellations of Islam (opens in a new tab)">Visit <span aria-hidden="true">↗</span></a>
       </article>
 
-      <article class="project" id="occultation-to-authority">
-        <h2>Shia Islam: Knowledge, Authority, and Power</h2>
-        <p class="project-title"><em>A Multi-Lens History of Twelver Shi‘i Islam</em></p>
-        <p>An interactive history of Twelver Shi‘i Islam, beginning with Imam Ali and the Imamate and tracing the transmission of religious knowledge, the organization of communal life, the development of scholarly institutions, and the changing configurations of religious and political authority across fourteen centuries. Four analytical lenses—chronology, epistemology, sociology, and geography—allow readers to revisit the same historical moments from different perspectives. A companion network explores the Twelve Imams, their households, companions, prominent women, and the people associated with Karbala through searchable profiles, family trees, and linked historical sources.</p>
-        <p class="project-launch"><a href="https://shia.syedraza.com/" target="_blank" rel="noopener noreferrer">Explore Shia Islam: Knowledge, Authority, and Power ↗</a><span>shia.syedraza.com</span></p>
+      <article class="directory-card" id="occultation-to-authority">
+        <details name="public-sociology-projects">
+          <summary><h2>Shia Islam: Knowledge, Authority, and Power</h2></summary>
+          <div class="directory-copy">
+            <p class="project-title"><em>A Multi-Lens History of Twelver Shi‘i Islam</em></p>
+            <p>An interactive history of Twelver Shi‘i Islam, beginning with Imam Ali and the Imamate and tracing the transmission of religious knowledge, the organization of communal life, the development of scholarly institutions, and the changing configurations of religious and political authority across fourteen centuries. Four analytical lenses—chronology, epistemology, sociology, and geography—allow readers to revisit the same historical moments from different perspectives. A companion network explores the Twelve Imams, their households, companions, prominent women, and the people associated with Karbala through searchable profiles, family trees, and linked historical sources.</p>
+            <p class="project-launch"><a href="https://shia.syedraza.com/" target="_blank" rel="noopener noreferrer">shia.syedraza.com ↗</a></p>
+          </div>
+        </details>
+        <a class="directory-visit" href="https://shia.syedraza.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Shia Islam: Knowledge, Authority, and Power (opens in a new tab)">Visit <span aria-hidden="true">↗</span></a>
       </article>
 
-      <article class="project" id="tree-of-christian-thought">
-        <h2>The Constellations of Christianities</h2>
-        <p class="project-title"><em>An Interactive Atlas of Christian Intellectual Worlds</em></p>
-        <p>An interactive sociological atlas exploring the historical formation and global diversity of Christian intellectual traditions, from the earliest Christian communities to the present. The project situates thinkers, theological controversies, councils, schools, and movements within the changing political, cultural, geographic, and institutional worlds that shaped them. Readers can trace relationships of mentorship, correspondence, textual reception, and institutional affiliation while distinguishing documented connections from provisional research leads. Its downloadable dataset invites readers to investigate the evidence, uncertainties, and limits of these intellectual relationships. The atlas is an evolving research resource rather than a comprehensive or fully verified intellectual genealogy.</p>
-        <p class="project-launch"><a href="https://christ.syedraza.com/" target="_blank" rel="noopener noreferrer">Explore The Constellations of Christianities ↗</a><span>christ.syedraza.com</span></p>
+      <article class="directory-card" id="tree-of-christian-thought">
+        <details name="public-sociology-projects">
+          <summary><h2>The Constellations of Christianities</h2></summary>
+          <div class="directory-copy">
+            <p class="project-title"><em>An Interactive Atlas of Christian Intellectual Worlds</em></p>
+            <p>An interactive sociological atlas exploring the historical formation and global diversity of Christian intellectual traditions, from the earliest Christian communities to the present. The project situates thinkers, theological controversies, councils, schools, and movements within the changing political, cultural, geographic, and institutional worlds that shaped them. Readers can trace relationships of mentorship, correspondence, textual reception, and institutional affiliation while distinguishing documented connections from provisional research leads. Its downloadable dataset invites readers to investigate the evidence, uncertainties, and limits of these intellectual relationships. The atlas is an evolving research resource rather than a comprehensive or fully verified intellectual genealogy.</p>
+            <p class="project-launch"><a href="https://christ.syedraza.com/" target="_blank" rel="noopener noreferrer">christ.syedraza.com ↗</a></p>
+          </div>
+        </details>
+        <a class="directory-visit" href="https://christ.syedraza.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit The Constellations of Christianities (opens in a new tab)">Visit <span aria-hidden="true">↗</span></a>
       </article>
 
-      <article class="project" id="constellations-of-science">
-        <h2>The Constellations of Science</h2>
-        <p class="project-title"><em>An Interactive Atlas of Scientific Knowledge</em></p>
-        <p>An interactive atlas of scientific knowledge and its transformations, exploring the history, sociology, and philosophy of science. Readers can trace scientific trajectories and compare mosaics of knowledge across disciplines, historical periods, and geographical contexts.</p>
-        <p class="project-launch"><a href="https://sci.syedraza.com/" target="_blank" rel="noopener noreferrer">Explore The Constellations of Science ↗</a><span>sci.syedraza.com</span></p>
+      <article class="directory-card" id="constellations-of-science">
+        <details name="public-sociology-projects">
+          <summary><h2>The Constellations of Science</h2></summary>
+          <div class="directory-copy">
+            <p class="project-title"><em>An Interactive Atlas of Scientific Knowledge</em></p>
+            <p>An interactive atlas of scientific knowledge and its transformations, exploring the history, sociology, and philosophy of science. Readers can trace scientific trajectories and compare mosaics of knowledge across disciplines, historical periods, and geographical contexts.</p>
+            <p class="project-launch"><a href="https://sci.syedraza.com/" target="_blank" rel="noopener noreferrer">sci.syedraza.com ↗</a></p>
+          </div>
+        </details>
+        <a class="directory-visit" href="https://sci.syedraza.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit The Constellations of Science (opens in a new tab)">Visit <span aria-hidden="true">↗</span></a>
       </article>
 
-      <article class="project" id="architectures-of-morality">
-        <h2>Architectures of Morality</h2>
-        <p class="project-title"><em>An Interactive Atlas of Ethical Thought, Moral Worlds, and Practices of the Good</em></p>
-        <p>An interactive atlas of moral thought and ethical life across intellectual, religious, and cultural traditions. The project brings moral philosophy into conversation with the sociology and anthropology of morality to examine how understandings of the good, obligations, moral personhood, and authority develop historically and become embedded in social institutions. Searchable thinker profiles, comparative genealogies, an interactive moral mosaic, intellectual networks, geographic views, and a moral laboratory invite readers to investigate competing ethical frameworks, moral classifications, and the institutional distribution of responsibility.</p>
-        <p class="project-launch"><a href="https://moral.syedraza.com/" target="_blank" rel="noopener noreferrer">Explore Architectures of Morality ↗</a><span>moral.syedraza.com</span></p>
+      <article class="directory-card" id="architectures-of-morality">
+        <details name="public-sociology-projects">
+          <summary><h2>Architectures of Morality</h2></summary>
+          <div class="directory-copy">
+            <p class="project-title"><em>An Interactive Atlas of Ethical Thought, Moral Worlds, and Practices of the Good</em></p>
+            <p>An interactive atlas of moral thought and ethical life across intellectual, religious, and cultural traditions. The project brings moral philosophy into conversation with the sociology and anthropology of morality to examine how understandings of the good, obligations, moral personhood, and authority develop historically and become embedded in social institutions. Searchable thinker profiles, comparative genealogies, an interactive moral mosaic, intellectual networks, geographic views, and a moral laboratory invite readers to investigate competing ethical frameworks, moral classifications, and the institutional distribution of responsibility.</p>
+            <p class="project-launch"><a href="https://moral.syedraza.com/" target="_blank" rel="noopener noreferrer">moral.syedraza.com ↗</a></p>
+          </div>
+        </details>
+        <a class="directory-visit" href="https://moral.syedraza.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Architectures of Morality (opens in a new tab)">Visit <span aria-hidden="true">↗</span></a>
       </article>
 
     </section>
